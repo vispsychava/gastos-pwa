@@ -35,7 +35,6 @@ export default function Home() {
   const { toasts, mostrarToast } = useToast();
   const enLinea = useOnline();
   const [permiso, setPermiso] = useState<string>("default");
-  const yaAvisado = useRef(false);
   const primeraVez = useRef(true);
 
   useEffect(() => {
@@ -54,23 +53,24 @@ export default function Home() {
     }
   }, [enLinea]);
 
-  useEffect(() => {
-    if (!cargado) return;
+  // Avisa si el consumo es 80% o más. Se llama en cada gasto nuevo.
+  function revisarPresupuesto(egresos: number, limite: number) {
+    if (limite <= 0) return;
+    const porcentaje = (egresos / limite) * 100;
+    if (porcentaje < UMBRAL) return;
 
-    if (resumen.porcentaje >= UMBRAL) {
-      if (!yaAvisado.current) {
-        yaAvisado.current = true;
-        enviarNotificacion(
-          "Alerta de presupuesto",
-          `Has consumido el ${resumen.porcentaje.toFixed(0)}% de tu presupuesto (${moneda(
-            resumen.egresos
-          )} de ${moneda(presupuesto)}).`
-        );
-      }
+    if (porcentaje >= 100) {
+      enviarNotificacion(
+        "Superaste tu presupuesto",
+        `Llevas ${porcentaje.toFixed(0)}% consumido (${moneda(egresos)} de ${moneda(limite)}).`
+      );
     } else {
-      yaAvisado.current = false;
+      enviarNotificacion(
+        "Alerta de presupuesto",
+        `Has consumido el ${porcentaje.toFixed(0)}% de tu presupuesto (${moneda(egresos)} de ${moneda(limite)}).`
+      );
     }
-  }, [resumen.porcentaje, resumen.egresos, presupuesto, cargado]);
+  }
 
   async function activarNotificaciones() {
     const resultado = await pedirPermiso();
@@ -88,6 +88,7 @@ export default function Home() {
       mostrarToast(`Ingreso registrado: ${moneda(datos.monto)}`, "exito");
     } else {
       mostrarToast(`Gasto registrado: ${moneda(datos.monto)}`, "gasto");
+      revisarPresupuesto(resumen.egresos + Number(datos.monto), presupuesto);
     }
   }
 
@@ -99,6 +100,7 @@ export default function Home() {
   function handlePresupuesto(valor: number) {
     actualizarPresupuesto(valor);
     mostrarToast(`Presupuesto actualizado a ${moneda(valor)}`, "exito");
+    revisarPresupuesto(resumen.egresos, valor);
   }
 
   if (!cargado) {

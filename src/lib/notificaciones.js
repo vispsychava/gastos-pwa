@@ -22,6 +22,7 @@ export async function pedirPermiso() {
 }
 
 // Dispara la notificación desde el Service Worker
+// Dispara la notificación desde el Service Worker
 export async function enviarNotificacion(titulo, cuerpo) {
   if (!notificacionesSoportadas()) return false;
   if (Notification.permission !== "granted") return false;
@@ -32,6 +33,7 @@ export async function enviarNotificacion(titulo, cuerpo) {
       icon: "/icon-192x192.png",
       badge: "/icon-96x96.png",
       tag: "alerta-presupuesto",
+      renotify: true,
     });
     return true;
   } catch (e) {
