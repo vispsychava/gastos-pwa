@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --color-papel: #f3f6fb;
+  --color-hoja: #fbfcfe;
+  --color-tinta: #1b2a4a;
+  --color-tinta-suave: #5a6985;
+  --color-renglon: #d5deec;
+  --color-marcador: #ffe14d;
+  --color-margen: #d93f45;
+  --color-pluma: #17795a;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-papel);
+  background-image:
+    linear-gradient(var(--color-renglon) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-renglon) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+}
+
+/* La hoja de cuaderno con su margen rojo */
+.hoja {
+  position: relative;
+  border: 1px solid var(--color-renglon);
+  box-shadow: 5px 5px 0 var(--color-renglon);
+}
+.hoja::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5rem;
+  width: 2px;
+  background: var(--color-margen);
+  opacity: 0.5;
+}
+@media (min-width: 640px) {
+  .hoja::before {
+    left: 3.25rem;
+  }
+}
+
+/* Trazo de marcador: el momento memorable de la página */
+.marcador {
+  transform-origin: left center;
+  clip-path: polygon(0 14%, 99% 0, 100% 86%, 1% 100%);
+  transition: width 0.5s ease, background-color 0.3s ease;
+  animation: trazo 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes trazo {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes toast-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-entrada {
+  animation: toast-entrada 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcador,
+  .toast-entrada {
+    animation: none;
+    transition: none;
+  }
+}
