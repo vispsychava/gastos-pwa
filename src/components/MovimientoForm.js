@@ -13,7 +13,6 @@ const CATEGORIAS = [
 export default function MovimientoForm({ onAgregar }) {
   const [concepto, setConcepto] = useState("");
   const [monto, setMonto] = useState("");
-  const [tipo, setTipo] = useState("gasto");
   const [categoria, setCategoria] = useState(CATEGORIAS[0]);
 
   function enviar(e) {
@@ -21,7 +20,7 @@ export default function MovimientoForm({ onAgregar }) {
     const num = Number(monto);
     if (!concepto.trim() || !num || num <= 0) return;
 
-    onAgregar({ concepto: concepto.trim(), monto: num, tipo, categoria });
+    onAgregar({ concepto: concepto.trim(), monto: num, categoria });
 
     setConcepto("");
     setMonto("");
@@ -32,28 +31,7 @@ export default function MovimientoForm({ onAgregar }) {
 
   return (
     <form onSubmit={enviar}>
-      <h2 className="text-xl font-bold tracking-tight">Registrar movimiento</h2>
-
-      <div
-        role="radiogroup"
-        aria-label="Tipo de movimiento"
-        className="mt-4 grid grid-cols-2 border-2 border-tinta"
-      >
-        {["gasto", "ingreso"].map((t) => (
-          <button
-            key={t}
-            type="button"
-            role="radio"
-            aria-checked={tipo === t}
-            onClick={() => setTipo(t)}
-            className={`py-2 text-sm font-bold transition-colors ${
-              tipo === t ? "bg-tinta text-hoja" : "text-tinta hover:bg-marcador/40"
-            }`}
-          >
-            {t === "gasto" ? "Gasto" : "Ingreso"}
-          </button>
-        ))}
-      </div>
+      <h2 className="text-xl font-bold tracking-tight">Registrar gasto</h2>
 
       <div className="mt-5 space-y-5">
         <div>
@@ -110,11 +88,9 @@ export default function MovimientoForm({ onAgregar }) {
 
         <button
           type="submit"
-          className={`w-full py-3 text-base font-bold text-white transition-opacity hover:opacity-90 active:translate-y-px ${
-            tipo === "gasto" ? "bg-margen" : "bg-pluma"
-          }`}
+          className="w-full bg-tinta py-3 text-base font-bold text-hoja transition-opacity hover:opacity-90 active:translate-y-px"
         >
-          {tipo === "gasto" ? "Registrar gasto" : "Registrar ingreso"}
+          Registrar gasto
         </button>
       </div>
     </form>

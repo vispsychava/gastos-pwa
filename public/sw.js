@@ -1,4 +1,4 @@
-const CACHE = "gastos-pwa-v3";
+const CACHE = "gastos-pwa-v4";
 const ARCHIVOS_BASE = [
   "/",
   "/manifest.json",

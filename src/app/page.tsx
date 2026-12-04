@@ -84,17 +84,13 @@ export default function Home() {
 
   function handleAgregar(datos: any) {
     agregarMovimiento(datos);
-    if (datos.tipo === "ingreso") {
-      mostrarToast(`Ingreso registrado: ${moneda(datos.monto)}`, "exito");
-    } else {
-      mostrarToast(`Gasto registrado: ${moneda(datos.monto)}`, "gasto");
-      revisarPresupuesto(resumen.egresos + Number(datos.monto), presupuesto);
-    }
+    mostrarToast(`Gasto registrado: ${moneda(datos.monto)}`, "gasto");
+    revisarPresupuesto(resumen.egresos + Number(datos.monto), presupuesto);
   }
 
   function handleEliminar(m: any) {
     eliminarMovimiento(m.id);
-    mostrarToast(`Movimiento eliminado: ${m.concepto}`, "eliminar");
+    mostrarToast(`Gasto eliminado: ${m.concepto}`, "eliminar");
   }
 
   function handlePresupuesto(valor: number) {

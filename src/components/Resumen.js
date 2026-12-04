@@ -3,7 +3,7 @@
 import { moneda } from "@/lib/format";
 
 export default function Resumen({ presupuesto, resumen }) {
-  const { ingresos, egresos, saldo, porcentaje } = resumen;
+  const { egresos, saldo, porcentaje } = resumen;
   const ancho = Math.min(porcentaje, 100);
 
   let color = "#ffe14d";
@@ -32,13 +32,11 @@ export default function Resumen({ presupuesto, resumen }) {
 
       <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-1 text-sm">
         <div className="flex gap-2">
-          <dt className="text-tinta-suave">Ingresos</dt>
-          <dd className="font-semibold tabular-nums text-pluma">
-            {moneda(ingresos)}
-          </dd>
+          <dt className="text-tinta-suave">Presupuesto</dt>
+          <dd className="font-semibold tabular-nums">{moneda(presupuesto)}</dd>
         </div>
         <div className="flex gap-2">
-          <dt className="text-tinta-suave">Egresos</dt>
+          <dt className="text-tinta-suave">Gastos</dt>
           <dd className="font-semibold tabular-nums text-margen">
             {moneda(egresos)}
           </dd>
